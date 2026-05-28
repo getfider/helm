@@ -52,7 +52,10 @@ fider:
     # - name: EMAIL_AWSSES_ACCESS_KEY_ID
     #   value: youraccesskeygoeshere
 
-  # -- These environment variables are stored in a Kubernetes secret
+  # -- Name of a pre-existing Kubernetes Secret containing the secret environment variables (e.g. DATABASE_URL, JWT_SECRET). When set, `secretEnv` is ignored and no Secret is created by this chart; the referenced Secret is used directly via `envFrom`.
+  existingSecret: ""
+
+  # -- These environment variables are stored in a Kubernetes secret. Ignored when `existingSecret` is set.
   secretEnv:
     # -- Connection string to the PostgreSQL database
     DATABASE_URL: 'postgres://fider:s0m3g00dp4ssw0rd@postgresql-service:5432/fider?sslmode=disable'

@@ -34,10 +34,10 @@ spec:
         imagePullPolicy: {{ .Values.dbchecker.image.pullPolicy }}
         securityContext:
           {{- toYaml .Values.dbchecker.securityContext | nindent 10 }}
-      {{- if .Values.fider.secretEnv }}
+      {{- if include "fider.hasSecret" . }}
         envFrom:
         - secretRef:
-            name: {{ template "fider.fullname" . }}-env-secrets
+            name: {{ include "fider.secretName" . }}
       {{- end }}
         command: ["wait4x"]
         args: ["--no-color", "--timeout", "60s", "postgresql", "$(DATABASE_URL)"]
@@ -74,10 +74,10 @@ spec:
         {{- end }}
         - name: METRICS_ENABLED
           value: 'true'
-        {{- if .Values.fider.secretEnv }}
+        {{- if include "fider.hasSecret" . }}
         envFrom:
         - secretRef:
-            name: {{ template "fider.fullname" . }}-env-secrets
+            name: {{ include "fider.secretName" . }}
         {{- end }}
         {{- if .Values.fider.legalPages.enabled }}
         volumeMounts:
