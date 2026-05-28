@@ -133,6 +133,38 @@ ingress:
   #    hosts:
   #      - fider.local
 
+# -- Gateway API HTTPRoute configuration. Use this as an alternative to `ingress` when running a Gateway API implementation (e.g. Envoy Gateway, Istio, Cilium, Contour).
+httpRoute:
+  # -- If `true`, an HTTPRoute (gateway.networking.k8s.io/v1) is created
+  enabled: false
+  # -- Annotations for the HTTPRoute
+  annotations: {}
+  # -- Parent Gateways the HTTPRoute attaches to. At least one entry is required when `enabled` is true.
+  parentRefs: []
+    # - name: my-gateway
+    #   namespace: gateway-system
+    #   sectionName: https
+  # -- Hostnames the HTTPRoute matches against. Leave empty to inherit hostnames from the parent Gateway listener.
+  hostnames: []
+    # - fider.local
+  # -- Default timeouts applied to each generated rule. Individual entries in `rules` can override this by setting their own `timeouts` block. See https://gateway-api.sigs.k8s.io/api-types/httproute/#timeouts
+  timeouts: {}
+    # request: 30s
+    # backendRequest: 10s
+  # -- HTTPRoute rules. When empty, a single rule is generated that forwards all traffic ("/") to the Fider service.
+  rules: []
+    # - matches:
+    #     - path:
+    #         type: PathPrefix
+    #         value: /
+    #   filters: []
+    #   timeouts:
+    #     request: 30s
+    #     backendRequest: 10s
+    #   backendRefs:
+    #     - name: my-custom-backend
+    #       port: 3000
+
 # -- Kubernetes resources
 resources: {}
   # limits:
