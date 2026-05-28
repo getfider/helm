@@ -60,3 +60,24 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Name of the secret holding fider's secret environment variables.
+Uses .Values.fider.existingSecret when set, otherwise the chart-managed secret.
+*/}}
+{{- define "fider.secretName" -}}
+{{- if .Values.fider.existingSecret -}}
+{{- .Values.fider.existingSecret -}}
+{{- else -}}
+{{- printf "%s-env-secrets" (include "fider.fullname" .) -}}
+{{- end -}}
+{{- end }}
+
+{{/*
+Whether a secret reference exists (either chart-managed or pre-existing).
+*/}}
+{{- define "fider.hasSecret" -}}
+{{- if or .Values.fider.existingSecret .Values.fider.secretEnv -}}
+true
+{{- end -}}
+{{- end }}
